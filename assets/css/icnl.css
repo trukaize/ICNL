@@ -710,6 +710,19 @@ ul.bullets {
 		font-weight: 700;
 	}
 
+		/* paper titles link to the publisher page */
+		#main a.pub-title {
+			color: var(--ink);
+			transition: color .2s ease;
+		}
+
+			#main a.pub-title:hover {
+				color: var(--crimson);
+				text-decoration: underline;
+				text-decoration-thickness: 1px;
+				text-underline-offset: 0.18em;
+			}
+
 	.pub-ack {
 		color: #9a9697;
 		font-size: 0.9em;
