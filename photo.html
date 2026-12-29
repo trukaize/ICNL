@@ -4,45 +4,17 @@
 	html5up.net | @ajlkn
 	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 -->
-<html>
+<html lang="en">
 	<head>
-		<title>Photo | ICNL</title>
+		<title>Photo | ICNL, Korea University</title>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Photo gallery of the Intelligent Computing &amp; Networking Laboratory (ICNL), Korea University, year by year." />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link rel="stylesheet" href="assets/css/main.css" />
-	</head>
-	<body class="no-sidebar is-preload">
-		<div id="page-wrapper">
-
-			<!-- Header -->
-				<section id="header">
-
-					<!-- Logo -->
-					<h1><a href="index.html">Intelligent Computing & Networking Lab.</a></h1>
-
-				<!-- Nav -->
-					<nav id="nav">
-						<ul>
-							<li><a href="index.html">Home</a></li>
-							<li><a href="about.html">About ICNL</a></li>
-							<li>
-								<a href="members.html">People</a>
-							</li>
-							<li><a href="research.html">Research</a></li>
-							<li><a href="publications.html">Publications</a></li>
-							<li><a href="lectures.html">Lectures</a></li>
-							<li><a href="projects.html">Projects</a></li>
-							<li class="current"><a href="photo.html">Photo</a></li>
-						</ul>
-					</nav>
-
-				</section>
-
-			<!-- Main -->
-			<style type="text/css">
- a:link { color="red"; text-decoration: none;}
- a:visited {text-decoration: none;}
- a:hover {text-decoration: underline;}
+		<link rel="stylesheet" href="assets/css/icnl.css" />
+		<style>
 
  /* Photo gallery styles */
  .photo-grid {
@@ -83,7 +55,7 @@
  }
  .members-grid img { height: 200px; object-fit: cover; }
  .year-heading {
-	border-bottom: 2px solid #ef6f6c;
+	border-bottom: 2px solid #d52349;
 	padding-bottom: 6px;
 	margin-top: 1.5em;
  }
@@ -126,7 +98,7 @@
 	transition: opacity .2s ease, background .2s ease;
 	box-shadow: none;
  }
- .photo-slider .slider-btn:hover { background: rgba(239,111,108,0.9); }
+ .photo-slider .slider-btn:hover { background: rgba(213,35,73,0.9); }
  .photo-slider .slider-btn.prev { left: 6px; }
  .photo-slider .slider-btn.next { right: 6px; }
  .photo-slider:hover .slider-btn { opacity: 1; }
@@ -161,11 +133,38 @@
 	background: rgba(255,255,255,0.55);
 	box-shadow: 0 0 2px rgba(0,0,0,0.6);
  }
- .photo-slider .slide-dots span.is-active { background: #ef6f6c; }
+ .photo-slider .slide-dots span.is-active { background: #d52349; }
  @media (hover: none) {
 	.photo-slider .slider-btn { opacity: 1; }
  }
-</style>
+		</style>
+	</head>
+	<body class="no-sidebar is-preload">
+		<div id="page-wrapper">
+
+			<!-- Header -->
+				<section id="header">
+
+					<!-- Logo -->
+						<h1><a href="index.html">Intelligent Computing &amp; Networking Lab.</a></h1>
+
+					<!-- Nav -->
+						<nav id="nav">
+							<ul>
+								<li><a href="index.html">Home</a></li>
+								<li><a href="about.html">About ICNL</a></li>
+								<li><a href="members.html">People</a></li>
+								<li><a href="research.html">Research</a></li>
+								<li><a href="publications.html">Publications</a></li>
+								<li><a href="lectures.html">Lectures</a></li>
+								<li><a href="projects.html">Projects</a></li>
+								<li class="current"><a href="photo.html">Photo</a></li>
+							</ul>
+						</nav>
+
+				</section>
+
+			<!-- Main -->
 				<section id="main">
 					<div class="container">
 
@@ -173,7 +172,7 @@
 							<article class="box post">
 								<header>
 									<h2>Photo Gallery</h2>
-									<p><b>Memories of ICNL, year by year</b></p>
+									<p>Memories of ICNL, year by year</p>
 								</header>
 								<hr class="major" />
 
@@ -346,29 +345,29 @@
 					</div>
 				</section>
 
-				<!-- Copyright -->
-					<div id="copyright">
-						<div class="footer-logos">
-							<img src="images/ICNL_white.svg" alt="ICNL" />
-							<span class="logo-divider"></span>
-							<img src="images/KU_white.svg" alt="Korea University" />
-						</div>
-						<ul class="links">
-							<li><span stype="color:white">&copy; ICNL, Korea University. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></span></li>
-						</ul>
+			<!-- Copyright -->
+				<div id="copyright">
+					<div class="footer-logos">
+						<img src="images/ICNL_white.svg" alt="ICNL" />
+						<span class="logo-divider"></span>
+						<img src="images/KU_white.svg" alt="Korea University" />
 					</div>
+					<ul class="links">
+						<li>&copy; ICNL, Korea University. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+					</ul>
+				</div>
 
-			</div>
+		</div>
 
-			<!-- Scripts -->
-				<script src="assets/js/jquery.min.js"></script>
-				<script src="assets/js/jquery.dropotron.min.js"></script>
-				<script src="assets/js/browser.min.js"></script>
-				<script src="assets/js/breakpoints.min.js"></script>
-				<script src="assets/js/util.js"></script>
-				<script src="assets/js/main.js"></script>
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.dropotron.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
 
-			<!-- Photo slider: prev/next through several photos of one topic -->
+		<!-- Photo slider: prev/next through several photos of one topic -->
 				<script>
 				(function () {
 					document.querySelectorAll('.photo-slider').forEach(function (fig) {
@@ -415,5 +414,5 @@
 				})();
 				</script>
 
-		</body>
-	</html>
+	</body>
+</html>
