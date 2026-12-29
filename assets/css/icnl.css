@@ -314,13 +314,6 @@ ul.bullets {
 			text-decoration: none;
 		}
 
-	.topic-lead {
-		margin: 0 0 0.3em 0;
-		color: var(--muted);
-		font-size: 0.95em;
-		line-height: 1.4;
-	}
-
 	.topic-points {
 		list-style: none;
 		margin: 0 0 1.5em 0;
