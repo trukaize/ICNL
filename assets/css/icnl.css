@@ -218,6 +218,24 @@ ul.bullets {
 
 /* ---------- 3. Home ---------- */
 
+/* Banner slogan (Home, About): shrinks with the window to stay on one line;
+   once it is too narrow for that, it wraps with proper line spacing. */
+#banner header {
+	padding: 2.5em 1em;
+}
+
+	#banner header h2 {
+		margin: 0 0 0.5em 0;
+		font-size: clamp(1.5em, 3.1vw, 2.5em);
+		line-height: 1.25;
+		text-wrap: balance;
+	}
+
+	#banner header p {
+		font-size: clamp(1.1em, 2vw, 1.8em);
+		line-height: 1.35;
+	}
+
 /* Research topics: three cards — figure, title, key points, link. */
 .topic-list {
 	display: grid;
