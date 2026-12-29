@@ -1,0 +1,1267 @@
+/*
+	ICNL refinements — loaded AFTER main.css on every page.
+	Keeps the Dopetrope look (white header, crimson accent, grey main, dark footer)
+	and only tidies typography, spacing and the page-specific layouts.
+
+	Contents
+	 1. Tokens & base          6. Publications
+	 2. Shared components      7. Projects / dated lists
+	 3. Home                   8. Lectures
+	 4. About                  9. Professor page
+	 5. People                10. Message  11. Research  12. Responsive
+*/
+
+/* ---------- 1. Tokens & base ---------- */
+
+:root {
+	--crimson: #d52349;
+	--crimson-dark: #b31a3a;
+	--crimson-soft: #fbeef1;
+	--ink: #252122;
+	--text: #3b3839;
+	--muted: #7b7879;
+	--line: #e4e1e1;
+	--radius: 5px;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+/* Korean falls back to a sans-serif face instead of the browser default serif. */
+body, input, textarea, select, button {
+	font-family: 'Source Sans Pro', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+}
+
+/* Body copy is readable without wrapping everything in <b>. */
+#main {
+	color: var(--text);
+	font-weight: 400;
+	word-break: keep-all;
+	overflow-wrap: break-word;
+}
+
+	#main strong, #main b {
+		color: var(--ink);
+		font-weight: 700;
+	}
+
+	#main a {
+		text-decoration: none;
+	}
+
+		#main a:hover {
+			text-decoration: underline;
+		}
+
+	#main [id] {
+		scroll-margin-top: 1.5em;
+	}
+
+#header h1 a {
+	transition: color .2s ease;
+}
+
+	#header h1 a:hover {
+		color: var(--crimson);
+	}
+
+/* Images that carry width/height attributes keep their proportions. */
+.image img {
+	height: auto;
+}
+
+.box {
+	border-radius: var(--radius);
+}
+
+.box.post > header {
+	padding-top: 0.25em;
+	margin: 0 0 1.25em 0;
+}
+
+	.box.post > header > p {
+		margin-top: 0.7em;
+		padding-bottom: 0;
+		font-size: 1.1em;
+		color: var(--muted);
+	}
+
+.box.post > hr.major {
+	margin: 0 0 2em 0;
+}
+
+/* Sub-pages: the copyright block sits right under the content, so it carries its own spacing. */
+body.no-sidebar #copyright {
+	margin: 0;
+	padding: 2.75em 1.25em 2.25em 1.25em;
+}
+
+/* ---------- 2. Shared components ---------- */
+
+/* Section heading: hairline with a short crimson bar under the title. */
+.sec-title {
+	position: relative;
+	font-size: 1.3em;
+	line-height: 1.3;
+	padding-bottom: 0.5em;
+	margin: 2.4em 0 1.1em 0;
+	border-bottom: 1px solid var(--line);
+}
+
+	.sec-title:after {
+		content: '';
+		position: absolute;
+		left: 0;
+		bottom: -1px;
+		width: 2.6em;
+		height: 2px;
+		background: var(--crimson);
+	}
+
+	.sec-title.first,
+	hr.major + .sec-title {
+		margin-top: 0;
+	}
+
+	.sec-title small {
+		margin-left: 0.6em;
+		font-size: 0.68em;
+		font-weight: 400;
+		letter-spacing: 0;
+		color: var(--muted);
+	}
+
+/* Small label: paper type, role, etc. */
+.tag {
+	display: inline-block;
+	padding: 0.34em 0.6em 0.3em 0.6em;
+	border-radius: 3px;
+	background: #efeded;
+	color: #5d5a5b;
+	font-size: 0.72em;
+	font-weight: 700;
+	letter-spacing: 0.03em;
+	line-height: 1;
+	text-transform: uppercase;
+	white-space: nowrap;
+	vertical-align: 0.12em;
+}
+
+	.tag.journal { background: #e6eefa; color: #1d57a5; }
+	.tag.conference { background: #e3f3e9; color: #1a7240; }
+	.tag.workshop { background: #fbeedd; color: #a3560f; }
+	.tag.accent { background: var(--crimson-soft); color: var(--crimson-dark); }
+	.tag.plain { letter-spacing: 0; text-transform: none; font-size: 0.8em; }
+
+/* Small rounded link button: [PDF], [Calendar], ... */
+.pill {
+	display: inline-block;
+	padding: 0.42em 0.9em;
+	border: 1px solid #d9d5d5;
+	border-radius: 999px;
+	background: #fff;
+	color: var(--crimson) !important;
+	font-size: 0.82em;
+	line-height: 1;
+	text-decoration: none !important;
+	white-space: nowrap;
+	transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+
+	.pill:hover {
+		background: var(--crimson);
+		border-color: var(--crimson);
+		color: #fff !important;
+	}
+
+.pill-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4em;
+	margin: 0.7em 0 0 0;
+}
+
+/* In-page jump links under a page title. */
+.toc {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.45em;
+	margin: 2.25em 0 0 0;
+	padding-top: 1.25em;
+	border-top: 1px solid var(--line);
+}
+
+	.toc + .sec-title {
+		margin-top: 1.75em;
+	}
+
+/* Text highlight (JCR rank, acceptance ratio, ...). */
+.hl {
+	color: var(--crimson);
+}
+
+ul.bullets {
+	margin-bottom: 0;
+	padding-left: 1.1em;
+}
+
+	ul.bullets li {
+		padding-left: 0.2em;
+		margin-bottom: 0.45em;
+		line-height: 1.55;
+	}
+
+		ul.bullets li::marker {
+			color: var(--crimson);
+		}
+
+/* ---------- 3. Home ---------- */
+
+/* Research topics: three cards — figure, title, key points, link. */
+.topic-list {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.75em;
+}
+
+.topic {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	transition: transform .2s ease, box-shadow .2s ease;
+}
+
+	/* crimson edge that fills in on hover */
+	.topic:before {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 0;
+		height: 3px;
+		background: var(--crimson);
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform .25s ease;
+	}
+
+	.topic:hover {
+		transform: translateY(-4px);
+		box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+	}
+
+		.topic:hover:before {
+			transform: scaleX(1);
+		}
+
+.topic-media {
+	display: block;
+	padding: 0.8em 0.8em 0 0.8em;
+}
+
+	.topic-media img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+.topic-text {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	align-items: flex-start;
+	padding: 1.3em 1.6em 1.7em 1.6em;
+}
+
+	.topic-no {
+		color: var(--crimson);
+		font-size: 0.85em;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		line-height: 1;
+	}
+
+	.topic-text h3 {
+		margin: 0.55em 0 0.7em 0;
+		font-size: 1.25em;
+		line-height: 1.28;
+	}
+
+		#main .topic-text h3 a:hover {
+			color: var(--crimson);
+			text-decoration: none;
+		}
+
+	.topic-lead {
+		margin: 0 0 0.3em 0;
+		color: var(--muted);
+		font-size: 0.95em;
+		line-height: 1.4;
+	}
+
+	.topic-points {
+		list-style: none;
+		margin: 0 0 1.5em 0;
+		padding: 0;
+	}
+
+		.topic-points li {
+			position: relative;
+			padding: 0.2em 0 0.2em 1.15em;
+			line-height: 1.45;
+		}
+
+			.topic-points li:before {
+				content: '';
+				position: absolute;
+				left: 0.1em;
+				top: 0.78em;
+				width: 6px;
+				height: 6px;
+				border-radius: 50%;
+				background: var(--crimson);
+			}
+
+	.topic-text .button {
+		margin-top: auto;
+		padding: 0.55em 1.3em;
+		font-size: 1em;
+	}
+
+/* News + sidebar (dark footer). */
+#footer {
+	color: #c8c5c5;
+}
+
+	#footer p {
+		color: #e7e4e4;
+		font-weight: 400;
+	}
+
+	#footer header {
+		margin: 0 0 1.75em 0;
+	}
+
+	#footer ul.dates h3 {
+		font-size: 1.05em;
+		line-height: 1.4;
+		margin-bottom: 0.1em;
+	}
+
+	#footer ul.dates p {
+		line-height: 1.6;
+	}
+
+	#footer ul.dates {
+		margin-bottom: 0;
+	}
+
+	/* Year divider inside the news list. */
+	#footer ul.dates li.news-year {
+		padding: 1.9em 0 0.7em 0;
+		border-top: 0;
+		color: #fff;
+		font-size: 0.85em;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		line-height: 1;
+		opacity: 0.6;
+	}
+
+		#footer ul.dates li.news-year:first-child {
+			padding-top: 0;
+		}
+
+	#footer ul.dates li.is-hidden {
+		display: none;
+	}
+
+	#footer .news-toggle {
+		margin-top: 1.75em;
+		padding: 0.6em 1.5em;
+		border: 1px solid rgba(255, 255, 255, 0.28);
+		background: transparent;
+		font-size: 1em;
+		font-weight: 400;
+	}
+
+		#footer .news-toggle:hover {
+			border-color: var(--crimson);
+			background: var(--crimson);
+		}
+
+	#footer .side h2 {
+		font-size: 1.5em;
+		margin-bottom: 0.9em;
+	}
+
+	#footer .side section {
+		margin-bottom: 2.75em;
+	}
+
+		#footer .side section:last-child {
+			margin-bottom: 0;
+		}
+
+	#footer .side .image.featured {
+		margin-bottom: 1.25em;
+		border-radius: var(--radius);
+		overflow: hidden;
+	}
+
+	#footer .side p {
+		line-height: 1.65;
+	}
+
+	#footer a.em-link {
+		color: #ff8aa2;
+		font-weight: 700;
+	}
+
+	#footer ul.contact li {
+		padding-left: 5.25em;
+	}
+
+	#footer ul.contact a {
+		color: #e7e4e4;
+	}
+
+/* ---------- 4. About ---------- */
+
+.lead {
+	font-size: 1.08em;
+	line-height: 1.85;
+}
+
+.logo-strip {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1.5em 3em;
+	margin: 2.25em 0 0 0;
+	padding-top: 2em;
+	border-top: 1px solid var(--line);
+}
+
+	.logo-strip.centered {
+		justify-content: center;
+	}
+
+	.logo-strip img {
+		display: block;
+		width: auto;
+		height: 44px;
+	}
+
+		/* very wide wordmarks read larger, so they get a little less height */
+		.logo-strip img.wide {
+			height: 36px;
+		}
+
+/* ---------- 5. People ---------- */
+
+.people-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 2.25em 2.5em;
+}
+
+	.people-grid.compact {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.75em 2em;
+	}
+
+.person {
+	display: flex;
+	align-items: flex-start;
+	gap: 1.25em;
+}
+
+	.person-photo {
+		flex: none;
+		width: 112px;
+		aspect-ratio: 4 / 5;
+		object-fit: cover;
+		object-position: center top;
+		border-radius: var(--radius);
+		background: #eee;
+	}
+
+	.person h3 {
+		font-size: 1.15em;
+		line-height: 1.3;
+		margin-bottom: 0.2em;
+	}
+
+		.person h3 .tag {
+			margin-left: 0.4em;
+		}
+
+	.person .role {
+		margin: 0 0 0.45em 0;
+		color: var(--crimson-dark);
+		font-size: 0.95em;
+		line-height: 1.4;
+	}
+
+	.person .contact {
+		margin: 0;
+		font-size: 0.92em;
+		line-height: 1.55;
+	}
+
+		.person .contact a {
+			color: var(--text);
+		}
+
+	.people-grid.compact .person-photo {
+		width: 84px;
+	}
+
+	.people-grid.compact .person h3 {
+		font-size: 1.05em;
+	}
+
+	.person.lead-person .person-photo {
+		width: 150px;
+	}
+
+	.person.lead-person {
+		gap: 2em;
+		align-items: center;
+	}
+
+	.person.lead-person h3 {
+		font-size: 1.4em;
+	}
+
+.alumni {
+	columns: 2;
+	column-gap: 2.5em;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+	.alumni li {
+		display: grid;
+		grid-template-columns: 8.5em 3em minmax(0, 1fr);
+		gap: 0.75em;
+		align-items: baseline;
+		padding: 0.6em 0;
+		border-bottom: 1px solid var(--line);
+		line-height: 1.4;
+		break-inside: avoid;
+	}
+
+		.alumni li .pill {
+			margin-left: 0.3em;
+			padding: 0.3em 0.75em;
+			font-size: 0.76em;
+			vertical-align: 0.1em;
+		}
+
+	.alumni .name {
+		color: var(--ink);
+		font-weight: 700;
+	}
+
+	.alumni .deg {
+		color: var(--muted);
+		font-size: 0.9em;
+	}
+
+.alumni-note {
+	margin: 1.5em 0 0 0;
+	line-height: 1.7;
+}
+
+/* ---------- 6. Publications ---------- */
+
+.book-list {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 2em 2.5em;
+}
+
+.book {
+	display: flex;
+	align-items: flex-start;
+	gap: 1.25em;
+}
+
+	.book img {
+		flex: none;
+		width: 96px;
+		height: auto;
+		border-radius: 3px;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+	}
+
+	.book p {
+		margin: 0;
+		font-size: 0.96em;
+		line-height: 1.6;
+	}
+
+.pub-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75em 1.5em;
+	margin: 0 0 1.25em 0;
+}
+
+	.pub-toolbar p {
+		margin: 0;
+		color: var(--muted);
+		font-size: 0.92em;
+		line-height: 1.5;
+	}
+
+.pub-filter {
+	display: inline-flex;
+	gap: 2px;
+	padding: 3px;
+	border: 1px solid #d9d5d5;
+	border-radius: 999px;
+}
+
+	.pub-filter[hidden] {
+		display: none;
+	}
+
+	.pub-filter button {
+		padding: 0.5em 1.1em;
+		border-radius: 999px;
+		background: transparent;
+		color: var(--text) !important;
+		font-size: 0.9em;
+		font-weight: 400;
+		line-height: 1;
+	}
+
+		.pub-filter button:hover {
+			background: #f1efef;
+		}
+
+		.pub-filter button.is-active {
+			background: var(--crimson);
+			color: #fff !important;
+			font-weight: 700;
+		}
+
+/* One block per year: year on the left, papers on the right. */
+.pub-year {
+	display: grid;
+	grid-template-columns: 4.25em minmax(0, 1fr);
+	gap: 0 1.5em;
+	margin: 0;
+	padding: 1.4em 0;
+	border-top: 1px solid var(--line);
+}
+
+	.pub-year[hidden] {
+		display: none;
+	}
+
+	.pub-year > h4 {
+		position: sticky;
+		top: 1em;
+		align-self: start;
+		color: var(--ink);
+		font-size: 1.4em;
+		font-weight: 900;
+		letter-spacing: -0.02em;
+		line-height: 1.25;
+	}
+
+.pub-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+	.pub-list li {
+		padding: 0 0 1.05em 0;
+		font-size: 0.97em;
+		line-height: 1.6;
+	}
+
+		.pub-list li:last-child {
+			padding-bottom: 0;
+		}
+
+		.pub-list li[hidden] {
+			display: none;
+		}
+
+	.pub-list .tag {
+		margin-right: 0.3em;
+	}
+
+	.pub-title {
+		color: var(--ink);
+		font-weight: 700;
+	}
+
+	.pub-ack {
+		color: #9a9697;
+		font-size: 0.9em;
+	}
+
+	.pub-award {
+		color: var(--ink);
+		font-weight: 700;
+		text-decoration: underline;
+		text-decoration-color: var(--crimson);
+		text-underline-offset: 0.2em;
+	}
+
+	.pub-list .pill {
+		padding: 0.3em 0.75em;
+		font-size: 0.76em;
+		vertical-align: 0.1em;
+	}
+
+/* ---------- 7. Projects / dated lists (period on the left) ---------- */
+
+.dated-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+	.dated-list > li {
+		display: grid;
+		grid-template-columns: 10.5em minmax(0, 1fr);
+		gap: 0.2em 1.5em;
+		padding: 0.7em 0;
+		border-top: 1px solid var(--line);
+		line-height: 1.5;
+	}
+
+		.dated-list > li:first-child {
+			padding-top: 0;
+			border-top: 0;
+		}
+
+	.dated-list .period {
+		color: var(--muted);
+		font-size: 0.94em;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+
+	.dated-list .what {
+		display: block;
+		color: var(--ink);
+	}
+
+	.dated-list .meta {
+		display: block;
+		margin-top: 0.25em;
+		color: var(--muted);
+		font-size: 0.9em;
+	}
+
+		.dated-list .meta .tag {
+			margin-left: 0.5em;
+		}
+
+.logo-strip.sponsors img {
+	height: 50px;
+}
+
+/* ---------- 8. Lectures ---------- */
+
+.lec-cols {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 2.5em 3.5em;
+	align-items: start;
+}
+
+	.lec-cols .sec-title {
+		margin-top: 0;
+	}
+
+.term-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+	.term-list > li {
+		display: grid;
+		grid-template-columns: 6.75em minmax(0, 1fr);
+		gap: 1em;
+		padding: 0.8em 0;
+		border-top: 1px solid var(--line);
+	}
+
+		.term-list > li:first-child {
+			padding-top: 0;
+			border-top: 0;
+		}
+
+	.term-list .term {
+		color: var(--ink);
+		font-weight: 700;
+		line-height: 1.5;
+		white-space: nowrap;
+	}
+
+	.term-list ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+		.term-list ul li {
+			padding: 0;
+			margin-bottom: 0.4em;
+			line-height: 1.5;
+		}
+
+			.term-list ul li:last-child {
+				margin-bottom: 0;
+			}
+
+	.term-list .course-meta {
+		margin-left: 0.3em;
+		color: var(--muted);
+		font-size: 0.88em;
+		white-space: nowrap;
+	}
+
+/* ---------- 9. Professor page ---------- */
+
+.profile {
+	display: grid;
+	grid-template-columns: 220px minmax(0, 1fr);
+	gap: 2.5em;
+	align-items: start;
+}
+
+	.profile-photo {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: var(--radius);
+	}
+
+	.profile h2 {
+		line-height: 1.15;
+	}
+
+	.profile .subtitle {
+		margin: 0.6em 0 1.1em 0;
+		color: var(--muted);
+		font-size: 1.15em;
+		font-style: italic;
+		line-height: 1.4;
+	}
+
+	.profile-info {
+		list-style: none;
+		margin: 0 0 0.2em 0;
+		padding: 0;
+	}
+
+		.profile-info li {
+			display: grid;
+			grid-template-columns: 4.25em minmax(0, 1fr);
+			gap: 0.75em;
+			padding: 0;
+			line-height: 1.65;
+		}
+
+		.profile-info .label {
+			color: var(--muted);
+			font-size: 0.9em;
+		}
+
+	.profile .bio {
+		margin: 1.5em 0 0 0;
+		line-height: 1.75;
+	}
+
+/* ---------- 10. Message ---------- */
+
+.note {
+	margin: 0 0 2.5em 0;
+	padding: 1em 1.3em;
+	border-left: 3px solid var(--crimson);
+	border-radius: 0 var(--radius) var(--radius) 0;
+	background: var(--crimson-soft);
+	line-height: 1.75;
+}
+
+.qa {
+	max-width: 54em;
+	margin: 0 0 2.75em 0;
+}
+
+	.qa:last-child {
+		margin-bottom: 0;
+	}
+
+	.qa > h3 {
+		display: flex;
+		align-items: baseline;
+		gap: 0.6em;
+		margin: 0 0 0.75em 0;
+		font-size: 1.2em;
+		letter-spacing: -0.01em;
+		line-height: 1.45;
+	}
+
+	.qa .q-num {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: 1.75em;
+		height: 1.75em;
+		border-radius: 50%;
+		background: var(--crimson);
+		color: #fff;
+		font-size: 0.78em;
+		font-weight: 700;
+		letter-spacing: 0;
+		line-height: 1;
+		transform: translateY(-0.1em);
+	}
+
+	.qa .answer {
+		padding-left: 2.1em;
+	}
+
+		.qa .answer p {
+			margin: 0 0 1em 0;
+			letter-spacing: -0.01em;
+			line-height: 1.85;
+		}
+
+			.qa .answer p:last-child {
+				margin-bottom: 0;
+			}
+
+.chip-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4em;
+	list-style: none;
+	margin: 0.2em 0 1.3em 0;
+	padding: 0;
+}
+
+	.chip-list li {
+		padding: 0.3em 0.85em;
+		border: 1px solid #dcd8d8;
+		border-radius: 999px;
+		background: #faf9f9;
+		font-size: 0.92em;
+		line-height: 1.4;
+	}
+
+.link-cards {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.75em;
+	list-style: none;
+	margin: 1em 0 0 0;
+	padding: 0;
+}
+
+	.link-cards li {
+		padding: 0;
+	}
+
+	.link-cards a {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1em;
+		padding: 0.8em 1.1em;
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		color: var(--ink);
+		line-height: 1.4;
+		transition: border-color .2s ease, color .2s ease;
+	}
+
+		.link-cards a:after {
+			content: '\2192';
+			color: var(--crimson);
+		}
+
+		.link-cards a:hover {
+			border-color: var(--crimson);
+			color: var(--crimson);
+			text-decoration: none !important;
+		}
+
+/* ---------- 11. Research ---------- */
+
+.toc.top {
+	margin: 0 0 2.25em 0;
+	padding-top: 0;
+	border-top: 0;
+}
+
+.research-topic {
+	margin: 0 0 3.25em 0;
+}
+
+	.research-topic:last-child {
+		margin-bottom: 0;
+	}
+
+	.research-topic > .sec-title {
+		margin-top: 0;
+	}
+
+	.research-topic .image.main {
+		display: block;
+		margin: 0 0 1.5em 0;
+	}
+
+		.research-topic .image.main img {
+			height: auto;
+		}
+
+		/* the figure opens full-size (vector) in a new tab */
+		.research-topic a.image.main {
+			cursor: zoom-in;
+		}
+
+	.research-topic > p {
+		margin-bottom: 1.75em;
+		line-height: 1.8;
+	}
+
+	.research-topic h4 {
+		margin: 0 0 0.5em 0;
+		font-size: 1.05em;
+		font-weight: 700;
+		letter-spacing: 0;
+	}
+
+.selected-papers {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+	.selected-papers li {
+		padding: 0.6em 0;
+		border-top: 1px solid var(--line);
+		line-height: 1.5;
+	}
+
+	.selected-papers a {
+		color: var(--ink) !important;
+	}
+
+		.selected-papers a:hover {
+			color: var(--crimson) !important;
+		}
+
+	.selected-papers .venue {
+		color: var(--muted);
+		font-size: 0.92em;
+	}
+
+		.selected-papers .venue:before {
+			content: '\00b7\00a0';
+		}
+
+/* ---------- 12. Responsive ---------- */
+
+@media screen and (min-width: 981px) {
+
+	/* Sub-pages: a little less air above the content. */
+	body.no-sidebar #header {
+		padding: 3.75em 0 2.75em 0;
+	}
+
+	body.no-sidebar #nav {
+		margin-top: 2em;
+	}
+
+	/* Topic cards: titles take two lines so the key points line up across cards. */
+	.topic-text h3 {
+		min-height: 2.56em;
+	}
+
+	/* Keep Recruiting / Contact in view while the news list scrolls. */
+	#footer .side-inner {
+		position: sticky;
+		top: 2em;
+	}
+
+}
+
+@media screen and (min-width: 737px) {
+
+	.box.post {
+		padding: 2.5em 2.5em 3em 2.5em;
+	}
+
+}
+
+@media screen and (max-width: 1280px) {
+
+	#footer header {
+		margin: 0 0 1.5em 0;
+	}
+
+	#footer .side h2 {
+		font-size: 1.25em;
+	}
+
+}
+
+@media screen and (max-width: 980px) {
+
+	/* Research topics: one per row, figure beside the text. */
+	.topic-list {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.25em;
+	}
+
+	.topic {
+		display: grid;
+		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+		align-items: center;
+	}
+
+		.topic-media {
+			padding: 0.8em 0 0.8em 0.8em;
+		}
+
+	.people-grid.compact {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.alumni {
+		columns: 1;
+	}
+
+	.lec-cols {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	#footer .side {
+		margin-top: 1em;
+	}
+
+}
+
+@media screen and (max-width: 736px) {
+
+	.sec-title {
+		font-size: 1.2em;
+		margin-top: 2em;
+	}
+
+	.people-grid,
+	.people-grid.compact,
+	.book-list,
+	.link-cards {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.people-grid {
+		gap: 1.5em;
+	}
+
+	.person-photo,
+	.people-grid.compact .person-photo {
+		width: 88px;
+	}
+
+	.person.lead-person {
+		gap: 1.25em;
+		align-items: flex-start;
+	}
+
+		.person.lead-person .person-photo {
+			width: 110px;
+		}
+
+		.person.lead-person h3 {
+			font-size: 1.2em;
+		}
+
+	.alumni li {
+		grid-template-columns: 7.5em 2.75em minmax(0, 1fr);
+	}
+
+	.pub-year {
+		grid-template-columns: minmax(0, 1fr);
+		padding: 1.1em 0;
+	}
+
+		.pub-year > h4 {
+			position: static;
+			margin-bottom: 0.5em;
+			font-size: 1.25em;
+		}
+
+	.dated-list > li {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.profile {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.5em;
+	}
+
+		.profile-photo {
+			width: 170px;
+		}
+
+	.qa .answer {
+		padding-left: 0;
+	}
+
+	.logo-strip {
+		gap: 1.25em 2em;
+	}
+
+		.logo-strip img,
+		.logo-strip.sponsors img {
+			height: 36px;
+		}
+
+	.topic {
+		display: flex;
+	}
+
+		.topic-media {
+			padding: 0.7em 0.7em 0 0.7em;
+		}
+
+	/* Keep the lab name clear of the menu button and the screen edges. */
+	#header {
+		padding: 3.75em 1.25em 1.5em 1.25em;
+	}
+
+		#header h1 {
+			font-size: 1.45em;
+			line-height: 1.2;
+		}
+
+	body.no-sidebar #copyright {
+		padding: 2em 1.25em 1.5em 1.25em;
+	}
+
+}

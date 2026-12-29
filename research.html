@@ -4,12 +4,16 @@
 	html5up.net | @ajlkn
 	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 -->
-<html>
+<html lang="en">
 	<head>
-		<title>Research</title>
+		<title>Research | ICNL, Korea University</title>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Research at ICNL: AI-native wireless network systems, spaceborne AI computing and networking, and connected physical AI and mobility systems." />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/icnl.css" />
 	</head>
 	<body class="no-sidebar is-preload">
 		<div id="page-wrapper">
@@ -18,24 +22,21 @@
 				<section id="header">
 
 					<!-- Logo -->
-					<h1><a href="index.html">Intelligent Computing & Networking Lab.</a></h1>
+						<h1><a href="index.html">Intelligent Computing &amp; Networking Lab.</a></h1>
 
-				<!-- Nav -->
-					<nav id="nav">
-						<ul>
-							<li><a href="index.html">Home</a></li>
-							<li><a href="about.html">About ICNL</a></li>
-							<li>
-								<a href="members.html">People</a>
-							</li>
-							<li class="current"><a href="research.html">Research</a></li>
-							<li><a href="publications.html">Publications</a></li>
-							<li><a href="lectures.html">Lectures</a></li>
-							<li><a href="projects.html">Projects</a></li>
-							<li><a href="photo.html">Photo</a></li>
-							<!-- <li><a href="https://www.flickr.com/groups/dgist_icnl/pool/">Photo</a></li> -->
-						</ul>
-					</nav>
+					<!-- Nav -->
+						<nav id="nav">
+							<ul>
+								<li><a href="index.html">Home</a></li>
+								<li><a href="about.html">About ICNL</a></li>
+								<li><a href="members.html">People</a></li>
+								<li class="current"><a href="research.html">Research</a></li>
+								<li><a href="publications.html">Publications</a></li>
+								<li><a href="lectures.html">Lectures</a></li>
+								<li><a href="projects.html">Projects</a></li>
+								<li><a href="photo.html">Photo</a></li>
+							</ul>
+						</nav>
 
 				</section>
 
@@ -47,201 +48,83 @@
 							<article class="box post">
 								<header>
 									<h2>Research</h2>
-									<!--<p>We study interesting and important computing & networking problems!</p> -->
 								</header>
 								<hr class="major" />
 
-								<h3>Connected Physical AI</h3>
-								<br>
+								<nav class="toc top" aria-label="Research topics">
+									<a class="pill" href="#ai-native-wireless">AI-Native Wireless Network Systems</a>
+									<a class="pill" href="#spaceborne-ai">Spaceborne AI Computing and Networking</a>
+									<a class="pill" href="#connected-physical-ai">Connected Physical AI and Mobility Systems</a>
+								</nav>
 
-								<span class="image main"><img src="images/PhysicalAI.png" alt="" /></span>
+								<section class="research-topic">
+									<h3 class="sec-title" id="ai-native-wireless">AI-Native Wireless Network Systems</h3>
+									<a class="image main" href="images/AI_Native_Wireless.svg" target="_blank" rel="noopener" title="Open the full-size figure"><img src="images/AI_Native_Wireless.svg" alt="AI-RAN joint resource planner, deadline-safe MAC scheduler, shared GPU and experimental testbed." width="1523" height="549" /></a>
+									<p>Future wireless networks must evolve beyond connectivity to become computing infrastructures that support intelligent services. The integration of AI workloads into radio access networks introduces fundamental challenges in jointly managing communication, computing, and AI model resources under dynamic network conditions and stringent timing constraints. Our research investigates AI-native wireless network systems through cross-layer resource orchestration, real-time RAN intelligence, and elastic AI-RAN architectures. We develop optimization and learning-based mechanisms that dynamically coordinate radio resources, heterogeneous processors, memory bandwidth, and AI model configurations across multiple timescales. Particular emphasis is placed on the coexistence of latency-critical RAN processing and AI inference on shared computing infrastructures, as well as intelligent control through programmable RAN architectures. We design and evaluate these mechanisms using practical AI-RAN testbeds to enable resource-efficient, adaptive, and application-aware wireless networks.</p>
+									<h4>Selected Papers</h4>
+									<ul class="selected-papers">
+										<li><a href="https://doi.org/10.1109/TVT.2023.3271693" target="_blank" rel="noopener noreferrer">Network-Compute Co-Optimization for Service Chaining in Cloud-Edge-Radio 5G Networks</a> <span class="venue">IEEE TVT, Oct. 2023</span></li>
+										<li><a href="https://doi.org/10.1109/TSC.2026.3653423" target="_blank" rel="noopener noreferrer">Optimal Computation Load Balancing for Integrated Service Caching and Offloading Systems in Hierarchical Cloud Architecture</a> <span class="venue">IEEE TSC, Mar. 2026</span></li>
+										<li><a href="https://doi.org/10.1109/TSC.2022.3173333" target="_blank" rel="noopener noreferrer">Dynamic Multi-Resource Optimization for Storage Acceleration in Cloud Storage Systems</a> <span class="venue">IEEE TSC, Mar. 2023</span></li>
+										<li><a href="https://doi.org/10.1109/MNET.001.1800329" target="_blank" rel="noopener noreferrer">Collaboration of Network Operators and Cloud Providers in Software-Controlled Networks</a> <span class="venue">IEEE Network, Sep. 2020</span></li>
+									</ul>
+								</section>
 
-								<p><b>As physical AI systems, such as autonomous robots and vehicles, increasingly rely on diverse Robot-to-Everything (R2X) communications, deploying advanced Large Language Models (LLMs) on these agents is crucial for intelligent and complex decision-making. However, existing LLM deployment strategies face a critical trade-off: fully on-device execution with lightweight models suffers from slow processing and limited reasoning capacity, while fully centralized cloud execution incurs prohibitive network latency. To bridge this gap, we study "Connected Physical AI" with a primary focus on collaborative on-device and cloud LLM inference utilizing speculative decoding. Our research proposes a novel framework that seamlessly integrates adaptive computing, networking, and LLM architecture scaling. By synergizing lightweight auto-regressive generation on mobile edge devices with high-capacity, non-auto-regressive verification on cloud servers, we jointly optimize computing and network resources. The developed algorithms are evaluated across various hybrid edge-cloud environments to ensure low latency, high throughput, and energy-efficient operations tailored to the dynamic requirements of physical AI systems.</b></p>
-								<h3>Reference Papers</h3>
-								<li><b><a href="https://arxiv.org/pdf/2604.00061" style="color:black">Connected Physical AI, IEEE COMST, Apr. 2026</a></b></li>
-								<li><b><a href="https://drive.google.com/file/d/1UZcIsNU5W71dASEYQk-TTaAikzHY2bFz/view?usp=sharing" style="color:black">Cutting-Edge Inference, IEEE TSC, Nov. 2024</a></b></li>
-								<li><b><a href="https://drive.google.com/file/d/1uP0l5cPlid3Vx9hl4_a85KGVh4F_IJlY/view?usp=sharing" style="color:black">VisionScaling, IEEE IoT Journal, May 2024</a></b></li>
-								<li><b><a href="https://drive.google.com/file/d/1n6a6CdHDOl-bzMFcJ4sH8LxMKFfqrF2p/view?usp=sharing" style="color:black">CAPL: Wireless Sensor-Actuator Network, IEEE TII, Aug. 2023</a></b></li>
-								<hr class="major" />
+								<section class="research-topic">
+									<h3 class="sec-title" id="spaceborne-ai">Spaceborne AI Computing and Networking</h3>
+									<a class="image main" href="images/Spaceborne_AI.svg" target="_blank" rel="noopener" title="Open the full-size figure"><img src="images/Spaceborne_AI.svg" alt="AERO onboard visual inference and SOS security-aware task offloading in LEO satellite networks." width="1523" height="549" loading="lazy" /></a>
+									<p>The emergence of large-scale Low-Earth Orbit (LEO) satellite constellations presents an opportunity to transform satellites from communication platforms into distributed computing and intelligence infrastructures. Processing Earth observation data directly in orbit can reduce downlink traffic and accelerate the delivery of actionable information. However, limited onboard computing capabilities, finite energy budgets, and rapidly changing network topologies pose fundamental challenges. Our research explores spaceborne visual intelligence, orbital computing orchestration, and inter-satellite collaborative intelligence. We jointly optimize onboard inference, heterogeneous computing resources, energy management, task offloading, and inter-satellite routing to enable adaptive and sustainable AI services in space. By incorporating orbital dynamics, network connectivity, and satellite resource constraints into unified optimization and learning frameworks, we aim to establish the system foundations for autonomous and cooperative intelligence across satellite constellations.</p>
+									<h4>Selected Papers</h4>
+									<ul class="selected-papers">
+										<li><a href="https://doi.org/10.1109/TCOMM.2026.3700474" target="_blank" rel="noopener noreferrer">Joint Security-Energy-Latency Optimization for Code Offloading in LEO Satellite Networks With Mixed Security Requirements</a> <span class="venue">IEEE TCOM, June 2026</span></li>
+										<li><a href="https://doi.org/10.1109/NOMS69089.2026.11668273" target="_blank" rel="noopener noreferrer">Interchangeable CPU-GPU DVFS for Encoding vs. Inference in LEO Satellite Onboard Processing</a> <span class="venue">IEEE/IFIP NOMS, May 2026</span></li>
+										<li><a href="https://doi.org/10.1109/TAES.2024.3487818" target="_blank" rel="noopener noreferrer">Satellite Network Slice Planning With Handover Trigger and DRL-Based Virtual Network Embedding</a> <span class="venue">IEEE TAES, Apr. 2025</span></li>
+										<li><a href="https://doi.org/10.1109/MVT.2023.3238515" target="_blank" rel="noopener noreferrer">Satellite Network Slice Planning: Architecture, Performance Analysis, and Open Issues</a> <span class="venue">IEEE VTM, June 2023</span></li>
+										<li><a href="https://doi.org/10.1109/JIOT.2021.3132171" target="_blank" rel="noopener noreferrer">Satellite Edge Computing Architecture and Network Slice Scheduling for IoT Support</a> <span class="venue">IEEE IoT Journal, Aug. 2022</span></li>
+									</ul>
+								</section>
 
-								<h3>6G AI-RAN Architecture</h3>
-								<br>
+								<section class="research-topic">
+									<h3 class="sec-title" id="connected-physical-ai">Connected Physical AI and Mobility Systems</h3>
+									<a class="image main" href="images/Connected_Physical_AI.svg" target="_blank" rel="noopener" title="Open the full-size figure"><img src="images/Connected_Physical_AI.svg" alt="JetRover robot testbed and network-computing load balancing among on-device, vehicular edge and cloud intelligence." width="1523" height="549" loading="lazy" /></a>
+									<p>Connected physical AI systems, including autonomous robots, vehicles, and unmanned aerial vehicles (UAVs), require continuous interaction with the physical world through intelligent sensing, reasoning, communication, and action. While advances in vision-language-action models and large language models enable increasingly capable autonomous agents, their practical deployment remains constrained by limited onboard resources, variable wireless connectivity, and stringent end-to-end latency requirements. Our research focuses on networked embodied intelligence, cooperative autonomous mobility, and device-cloud collaborative intelligence. We investigate how autonomous agents can collaboratively perceive their surroundings, share information through R2X and V2X communications, and distribute AI workloads across devices, edge servers, and cloud infrastructures. By jointly adapting AI models, computing resources, and communication mechanisms, we aim to enable responsive, resource-efficient, and cooperative physical AI systems across diverse mobility and robotic environments.</p>
+									<h4>Selected Papers</h4>
+									<ul class="selected-papers">
+										<li><a href="publications.html">AutoDraft: Automatic Cost-Performance Adaptation in User-Cloud Distributed Speculative Decoding</a> <span class="venue">IEEE INFOCOM, May 2027 (Accepted; publication listing)</span></li>
+										<li><a href="https://doi.org/10.1109/COMST.2026.3683120" target="_blank" rel="noopener noreferrer">Advancing Multi-Robot Networks via MLLM-Driven Sensing, Communication, and Computation: A Comprehensive Survey</a> <span class="venue">IEEE COMST, Apr. 2026</span> <a class="pill" href="https://arxiv.org/abs/2604.00061" target="_blank" rel="noopener noreferrer">arXiv</a></li>
+										<li><a href="https://doi.org/10.1109/SECON68281.2026.11579018" target="_blank" rel="noopener noreferrer">DualEngine: A Thermal-Aware Vision Inference Framework via Mobile and Cloud Co-Execution</a> <span class="venue">IEEE SECON, June 2026</span></li>
+										<li><a href="https://doi.org/10.1109/MCOM.003.2400432" target="_blank" rel="noopener noreferrer">An Integrated Network-Computing Load Balancing Simulator for VEC-Assisted Autonomous Vehicles</a> <span class="venue">IEEE Communications Magazine, June 2025</span></li>
+										<li><a href="https://doi.org/10.1109/TSC.2024.3466848" target="_blank" rel="noopener noreferrer">Cutting-Edge Inference: Dynamic DNN Model Partitioning and Resource Scaling for Mobile AI</a> <span class="venue">IEEE TSC, Nov. 2024</span></li>
+										<li><a href="https://doi.org/10.1109/JIOT.2024.3349512" target="_blank" rel="noopener noreferrer">VisionScaling: Dynamic Deep Learning Model and Resource Scaling in Mobile Vision Applications</a> <span class="venue">IEEE IoT Journal, May 2024</span></li>
+									</ul>
+								</section>
 
-								<span class="image main"><img src="images/6G_AI-RAN_Architecture.svg" alt="6G AI-RAN architecture concept and the AI-RAN testbed at Korea University" /></span>
-
-								<p><b>As 6G networks evolve to support mission-critical applications such as physical AI robots, immersive VR/AR, and digital twins, the seamless integration of artificial intelligence and radio access networks (AI-RAN) becomes essential. While existing Open RAN (O-RAN) studies have largely focused on control loops operating on scales of 10ms or longer (e.g., Near-RT RIC), they often manage radio and computing resources independently, failing to provide application-level performance guarantees under strict sub-millisecond latency constraints. To address this, we study a novel 6G AI-RAN system architecture featuring a hierarchical framework that integrates a Near-Real-Time (Near-RT) RIC for proactive policy orchestration and a True-Real-Time (True-RT) RIC for sub-millisecond execution. Our research focuses on the joint distribution and optimization of computing (e.g., GPU/CPU, DVFS) and networking (e.g., bandwidth, power) resources through the development of advanced AI-driven xApps and dApps. The developed architecture and algorithms are evaluated by various experiments using a Proof of Concept (PoC) testbed integrating CPU-GPU platforms, O-DU/O-RU systems, and real-world edge devices.</b></p>
-
-								<h3>Reference Papers</h3>
-								<li><b><a href="https://drive.google.com/file/d/1FOlDaOOws4dRUlxum79niC8DmsnqWdtF/view?usp=sharing" style="color:black">Joint Service Caching and Code Offloading, IEEE TSC, Jan. 2026</a></b></li>
-								<li><b><a href="https://drive.google.com/file/d/1JUNyynZTBg56WTNKD8GQNiAT5Avwomy4/view?usp=sharing" style="color:black">Dynamic Multi-Resource Optimization, IEEE TSC, Mar. 2023</a></b></li>
-								<li><b><a href="https://drive.google.com/file/d/1CoJRvuwlQQql4-i2XqY5Xh8S0R6PmMRS/view?usp=sharing" style="color:black">Collaboration of Network Provider and Cloud Provider, IEEE Network, Sep. 2020</a></b></li>
-								
-					
-
-								<hr class="major" />
-
-								<h3>Satellite Edge Computing</h3>
-								<br>
-
-								<span class="image main"><img src="images/supernova.png" alt="" /></span>
-
-								<p><b>As global connectivity demands rise, Low-Earth Orbit (LEO) satellite networks equipped with edge computing capabilities are emerging as a key solution to provide ubiquitous services with reduced latency. However, deploying advanced AI and computing tasks directly on satellites is highly challenging due to severe battery limitations, dynamic energy harvesting conditions, and the complex interplay between onboard processing and inter-satellite communication. Existing studies often optimize these domains independently, which can lead to inefficient energy use and rapid battery depletion. To address this, we study an energy-aware LEO satellite onboard framework for integrated resource Allocation. Our research focuses on the joint control of multi-layer resources—optimizing routing and Inter-Satellite Link (ISL) cooperation in the networking layer, alongside inference scheduling and CPU/GPU DVFS in the processing layer. Crucially, these are tightly coupled with real-time battery State of Charge (SOC) and Depth of Discharge (DoD) estimations in the battery layer. The developed framework and algorithms are evaluated through comprehensive simulations that account for dynamic energy budgets and orbital variations, ensuring sustainable and high-performance operations for satellite edge computing.</b></p>
-
-								<h3>Reference Papers</h3>
-								<li><b><a href="https://drive.google.com/file/d/1PuNPpcEqjcKhJ65cH8QRTnPCU_9wkiGj/view?usp=sharing" style="color:black">Interchangeable CPU-GPU DVFS, IEEE/IFIP NOMS, 2026</a></b></li>
-								<li><b><a href="https://drive.google.com/file/d/13Dj7uuH333FAkxFIWSuczR0Kfa3MH6cR/view?usp=sharing" style="color:black">Satellite Network Slice Planning, IEEE VTM, Jun. 2023</a></b></li>
-								<li><b><a href="https://drive.google.com/file/d/1rCQC_7562xxDAKahknllfkiLNTVlRAHV/view?usp=sharing" style="color:black">Satellite Edge Computing Architecture, IEEE IoT Journal, Aug. 2022</a></b></li>
-
-								
 							</article>
 
 					</div>
 				</section>
 
-				<!-- Footer -->
-					<!-- <section id="footer">
-						<div class="container">
-							<div class="row">
-								<div class="col-8 col-12-medium">
-									<section>
-										<header>
-											<h2>LATEST NEWS</h2>
-										</header>
-										<ul class="dates">
-											<li>
-												<span class="date">Feb <strong>01</strong></span>
-												<h3><a href="#">DGIST ICNL Launched</a></h3>
-												<p>DGIST ICNL (Intelligent Computing & Networking Laboratory) is launched.</p>
-											</li>
-											<li>
-												<span class="date">Feb <strong>01</strong></span>
-												<h3><a href="#">New Member Coming</a></h3>
-												<p>Jeongho joined the Department of Information and Communication Engineering at DGIST.</p>
-											</li>
-											<li>
-												<span class="date">Jan <strong>16</strong></span>
-												<h3><a href="#">Paper Accepted</a></h3>
-												<p> Our paper is accepted in Proc. of IEEE WCNC 2020, Seoul, Korea.</p>
-											</li>
-											<li>
-												<span class="date">Dec <strong>29</strong></span>
-												<h3><a href="#">Member's Activity</a></h3>
-												<p>Jeongho is serving as TPC of CCDWN 2020 in conjunction with WiOpt 2020, Volos, Greece</p>
-											</li>
-											<li>
-												<span class="date">Dec <strong>09</strong></span>
-												<h3><a href="#">Invited Talk</a></h3>
-												<p>Jeongho gave an invited talk at Fall-conference of KICS in Kookmin University, Seoul, Korea</p>
-											</li>
-										</ul>
-									</section>
-								</div>
-								<div class="col-4 col-12-medium">
-									<section>
-										<header>
-											<h2>Recruiting</h2>
-										</header>
-										<a href="#" class="image featured"><img src="images/hiring.jpg" alt="" /></a>
-										<p>
-											We are looking for highly motivated MS, Ph.D. and Post-doc students. Send an e-mail to Prof. Jeongho Kwak with your CV attachment, if you are interested. See <a href="message.html" style="color:red">THIS MESSAGE (in Korean)</a> for more information from Prof. Jeongho Kwak. Especially, if you are an undergraduate student, please try to get some advice from Prof. Jeongho Kwak about the required coursework.
-										</p>
-										<!-- <footer>
-											<ul class="actions">
-												<li><a href="#" class="button">Find out more</a></li>
-											</ul>
-										</footer> -->
-									</section>
-								</div>
-								<div class="col-4 col-6-medium col-12-small">
-									<!-- <section>
-										<header>
-											<h2>Recent Research Projects</h2>
-										</header>
-										<ul class="divided">
-											<li><a href="#">multiIoT </a></li>
-											<li><a href="#">Sed et blandit consequat sed tlorem blandit</a></li>
-											<li><a href="#">Adipiscing feugiat phasellus sed tempus</a></li>
-											<li><a href="#">Hendrerit tortor vitae mattis tempor sapien</a></li>
-											<li><a href="#">Sem feugiat sapien id suscipit magna felis nec</a></li>
-											<li><a href="#">Elit class aptent taciti sociosqu ad litora</a></li>
-										</ul>
-									</section> -->
-								</div>
-								<div class="col-4 col-6-medium col-12-small">
-									<!-- <section>
-										<header>
-											<h2>Ipsum et phasellus</h2>
-										</header>
-										<ul class="divided">
-											<li><a href="#">Lorem ipsum dolor sit amet sit veroeros</a></li>
-											<li><a href="#">Sed et blandit consequat sed tlorem blandit</a></li>
-											<li><a href="#">Adipiscing feugiat phasellus sed tempus</a></li>
-											<li><a href="#">Hendrerit tortor vitae mattis tempor sapien</a></li>
-											<li><a href="#">Sem feugiat sapien id suscipit magna felis nec</a></li>
-											<li><a href="#">Elit class aptent taciti sociosqu ad litora</a></li>
-										</ul>
-									</section> -->
-								<!-- </div>
-								<div class="col-4 col-12-medium">
-									<section>
-										<header>
-											<h2>Contact</h2>
-										</header>
-										<!-- <ul class="social">
-											<li><a class="icon brands fa-facebook-f" href="#"><span class="label">Facebook</span></a></li>
-											<li><a class="icon brands fa-twitter" href="#"><span class="label">Twitter</span></a></li>
-											<li><a class="icon brands fa-dribbble" href="#"><span class="label">Dribbble</span></a></li>
-											<li><a class="icon brands fa-tumblr" href="#"><span class="label">Tumblr</span></a></li>
-											<li><a class="icon brands fa-linkedin-in" href="#"><span class="label">LinkedIn</span></a></li>
-										</ul> -->
-										<!-- <ul class="contact">
-											<li>
-												<h3>Address</h3>
-												<p>
-													(42988) No. 214, E3 Building,<br />
-													Daegu Gyeongbuk Institute of Science and Technology (<b>DGIST</b>),<br />
-													333, Technojungang-daero, Hyeongpung-eup, Dalseong-gun, Daegu, Korea
-												</p>
-											</li>
-											<li>
-												<h3>Mail</h3>
-												<p><a href="#">jeongho.kwak@dgist.ac.kr</a></p>
-											</li>
-											<li>
-												<h3>Phone</h3>
-												<p>+82-053-785-6329</p>
-											</li>
-										</ul>
-									</section>
-								</div>
-								<div class="col-12">  -->
+			<!-- Copyright -->
+				<div id="copyright">
+					<div class="footer-logos">
+						<img src="images/ICNL_white.svg" alt="ICNL" />
+						<span class="logo-divider"></span>
+						<img src="images/KU_white.svg" alt="Korea University" />
+					</div>
+					<ul class="links">
+						<li>&copy; ICNL, Korea University. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+					</ul>
+				</div>
 
-									<!-- Copyright -->
-										<div id="copyright">
-											<div class="footer-logos">
-												<img src="images/ICNL_white.svg" alt="ICNL" />
-												<span class="logo-divider"></span>
-												<img src="images/KU_white.svg" alt="Korea University" />
-											</div>
-											<ul class="links">
-													<li>&copy; ICNL, Korea University. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-											</ul>
-										</div>
+		</div>
 
-								</div>
-							</div>
-						</div>
-					</section>
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.dropotron.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
 
-			</div>
-
-			<!-- Scripts -->
-				<script src="assets/js/jquery.min.js"></script>
-				<script src="assets/js/jquery.dropotron.min.js"></script>
-				<script src="assets/js/browser.min.js"></script>
-				<script src="assets/js/breakpoints.min.js"></script>
-				<script src="assets/js/util.js"></script>
-				<script src="assets/js/main.js"></script>
-
-		</body>
-	</html>
+	</body>
+</html>
